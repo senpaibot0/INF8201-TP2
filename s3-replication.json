@@ -1,0 +1,24 @@
+{
+  "Role": "arn:aws:iam::340350203689:role/LabRole",
+  "Rules": [
+    {
+      "Status": "Enabled",
+      "Priority": 1,
+      "DeleteMarkerReplication": {
+        "Status": "Disabled"
+      },
+      "Filter": {},
+      "SourceSelectionCriteria": {
+        "SseKmsEncryptedObjects": {
+          "Status": "Enabled"
+        }
+      },
+      "Destination": {
+        "Bucket": "arn:aws:s3:::polystudents3-340350203689-back",
+        "EncryptionConfiguration": {
+          "ReplicaKmsKeyID": "arn:aws:kms:us-east-1:340350203689:key/78850578382c80eea03743f0f24ec8f6cfa4ede8dbcd460f98911a162b1f9ed1"
+        }
+      }
+    }
+  ]
+}
